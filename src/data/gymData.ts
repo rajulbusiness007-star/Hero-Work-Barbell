@@ -113,7 +113,7 @@ export interface FacilityHighlight {
 }
 
 export const HERO_MEDIA = {
-  image: '/images/hero_beast_power_clean.webp',
+  image: '/images/hero_beast_power_v2.webp',
   alt: 'Muscular athlete gripping a loaded steel barbell under dramatic neon-lime rim lighting with Beast Power typography inside Ironwork Barbell in Austin, Texas',
   manifesto: "If it's not heavy, it's not changing you.",
   metrics: [
