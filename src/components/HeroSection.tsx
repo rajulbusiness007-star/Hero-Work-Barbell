@@ -176,7 +176,7 @@ export function HeroSection({ onClaimPass }: HeroSectionProps) {
                     key={metric.label}
                     className="rounded-xl bg-[#09090B]/80 border border-zinc-800/90 px-3.5 py-3.5 hover:border-[#C8FF00]/50 transition-colors"
                   >
-                    <p className="font-mono text-xl xl:text-2xl font-bold text-[#C8FF00] tabular-nums tracking-tight whitespace-nowrap">
+                    <p className="font-mono text-lg xl:text-xl font-bold text-[#C8FF00] tabular-nums tracking-tight whitespace-nowrap">
                       {metric.value}
                     </p>
                     <p className="mt-1 font-mono text-[10px] tracking-[0.08em] uppercase text-zinc-300">
