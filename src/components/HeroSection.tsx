@@ -28,55 +28,32 @@ export function HeroSection({ onClaimPass }: HeroSectionProps) {
             alt={HERO_MEDIA.alt}
             eager={true}
             fetchPriority="high"
-            width={1376}
-            height={768}
+            width={1024}
+            height={576}
             fallbackLabel={GYM_INFO.fullName}
-            className="w-full h-full object-cover object-[center_18%] sm:object-center"
+            className="w-full h-full object-cover object-center"
           />
         </motion.div>
 
-        {/* Ambient radial ember + volt atmosphere bridging athlete rim-light with Obsidian canvas */}
+        {/* Ambient radial volt atmosphere bridging athlete rim-light with Obsidian canvas */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_38%,rgba(255,107,26,0.10),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_38%,rgba(200,255,0,0.08),transparent_70%)]"
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_15%_85%,rgba(200,255,0,0.08),transparent_65%)]"
         />
 
-        {/* Measured directional scrims ensuring >= 4.5:1 text contrast while keeping athlete focal center clear */}
+        {/* Measured directional scrims ensuring >= 4.5:1 text contrast while keeping athlete & BEAST POWER clear */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/55 to-[#09090B]/65"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/40 to-[#09090B]/20"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09090B]/90 via-[#09090B]/20 to-[#09090B]/75"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09090B]/85 via-[#09090B]/15 to-[#09090B]/40"
         />
-      </div>
-
-      {/* Flanking ghost-outline display typography framing the athlete without crossing the face */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none hidden lg:flex items-center justify-between max-w-7xl mx-auto px-8 absolute inset-x-0 top-14 xl:top-16 z-[1] select-none"
-      >
-        <motion.span
-          initial={{ opacity: 0, x: -18 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.08, ease: EASE_OUT_EXPO }}
-          className="font-display font-bold uppercase tracking-[0.06em] text-[clamp(4.5rem,7.2vw,7.5rem)] leading-none text-outline-volt"
-        >
-          IRONWORK
-        </motion.span>
-        <motion.span
-          initial={{ opacity: 0, x: 18 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.08, ease: EASE_OUT_EXPO }}
-          className="font-display font-bold uppercase tracking-[0.06em] text-[clamp(4.5rem,7.2vw,7.5rem)] leading-none text-outline-volt"
-        >
-          BARBELL
-        </motion.span>
       </div>
 
       {/* Foreground split anchor: Left Command Column + Right Telemetry HUD */}
