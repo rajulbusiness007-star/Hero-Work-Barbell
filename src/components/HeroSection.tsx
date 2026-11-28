@@ -28,8 +28,8 @@ export function HeroSection({ onClaimPass }: HeroSectionProps) {
             alt={HERO_MEDIA.alt}
             eager={true}
             fetchPriority="high"
-            width={1024}
-            height={576}
+            width={960}
+            height={540}
             fallbackLabel={GYM_INFO.fullName}
             className="w-full h-full object-cover object-center"
           />
@@ -162,10 +162,10 @@ export function HeroSection({ onClaimPass }: HeroSectionProps) {
           >
             <div className="w-full max-w-[540px] rounded-2xl bg-[#121216]/82 backdrop-blur-xl border border-zinc-800/90 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
               <div className="flex items-center justify-between gap-3 mb-3.5">
-                <p className="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-zinc-400">
+                <p className="font-mono text-[10px] xl:text-[11px] font-medium tracking-[0.12em] uppercase text-zinc-400 whitespace-nowrap">
                   South Congress Floor Specs · Open 24/7
                 </p>
-                <span className="font-mono text-[11px] font-semibold text-[#FF6B1A] uppercase tracking-wider">
+                <span className="font-mono text-[10px] xl:text-[11px] font-semibold text-[#FF6B1A] uppercase tracking-wider whitespace-nowrap shrink-0">
                   Live Access
                 </span>
               </div>
@@ -189,7 +189,7 @@ export function HeroSection({ onClaimPass }: HeroSectionProps) {
 
             <a
               href="#why-us"
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-zinc-400 hover:text-[#C8FF00] transition-colors pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF00] rounded-sm"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-zinc-400 hover:text-[#C8FF00] transition-colors mr-16 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF00] rounded-sm"
             >
               <span>Explore Floor &amp; Coaching</span>
               <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
