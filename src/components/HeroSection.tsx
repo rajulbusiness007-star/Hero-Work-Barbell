@@ -58,8 +58,8 @@ export function HeroSection({ onClaimPass }: HeroSectionProps) {
           className="w-full h-full will-change-transform"
         >
           <ResilientImage
-            src={HERO_MEDIA.image}
-            alt={HERO_MEDIA.alt}
+            src="/images/hero_beast_power_clean.webp"
+            alt="Muscular athlete gripping a loaded steel barbell under dramatic neon-lime rim lighting inside Ironwork Barbell in Austin, Texas"
             eager={true}
             fetchPriority="high"
             width={960}
@@ -119,23 +119,14 @@ export function HeroSection({ onClaimPass }: HeroSectionProps) {
             </span>
           </motion.div>
 
-          <div className="relative">
-            {/* Ghosted depth layer behind main display title */}
-            <span
-              aria-hidden="true"
-              className="hidden sm:block pointer-events-none select-none absolute inset-x-0 -top-2 font-display font-bold uppercase tracking-tight leading-[0.94] text-[clamp(3.25rem,1.6rem+5.8vw,6.25rem)] text-outline-volt opacity-65"
-            >
-              Crush Your Limits
-            </span>
-            <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05, ease: EASE_OUT_EXPO }}
-              className="relative font-display font-bold uppercase tracking-tight text-white leading-[0.94] text-[clamp(3rem,1.5rem+5.5vw,5.75rem)] text-balance drop-shadow-[0_12px_32px_rgba(0,0,0,0.65)]"
-            >
-              Crush Your Limits
-            </motion.h1>
-          </div>
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.05, ease: EASE_OUT_EXPO }}
+            className="font-display font-bold uppercase tracking-tight text-white leading-[1.06] text-[clamp(2.75rem,1.5rem+5vw,5.5rem)] text-balance drop-shadow-[0_12px_32px_rgba(0,0,0,0.65)]"
+          >
+            Crush Your Limits
+          </motion.h1>
         </div>
 
         {/* MIDDLE LAYER: Left Floor Tour Trigger & Right Manifesto + High-Contrast CTAs */}
