@@ -67,6 +67,16 @@
     overflow-x: clip;
     overflow-wrap: break-word;
     max-width: 100%;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
   }
 
   /* Optical compensation for light text on dark backgrounds */
