@@ -3,25 +3,66 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { WhyUsSection } from './components/WhyUsSection';
-import { FacilityHighlightsSection } from './components/FacilityHighlightsSection';
-import { ScheduleSection } from './components/ScheduleSection';
-import { TrainersSection } from './components/TrainersSection';
-import { MemberSuccessSection } from './components/MemberSuccessSection';
-import { MemberMilestonesSection } from './components/MemberMilestonesSection';
-import { GymVibeSection } from './components/GymVibeSection';
-import { MacroCalculatorSection } from './components/MacroCalculatorSection';
-import { PricingSection } from './components/PricingSection';
-import { FaqSection } from './components/FaqSection';
-import { LocationMapSection } from './components/LocationMapSection';
-import { Footer } from './components/Footer';
-import { TrialBookingModal } from './components/TrialBookingModal';
-import { GymChatWidget } from './components/GymChatWidget';
 import type { GymClassSession, PricingTier } from './data/gymData';
+
+const WhyUsSection = lazy(() =>
+  import('./components/WhyUsSection').then((m) => ({ default: m.WhyUsSection }))
+);
+const FacilityHighlightsSection = lazy(() =>
+  import('./components/FacilityHighlightsSection').then((m) => ({
+    default: m.FacilityHighlightsSection,
+  }))
+);
+const ScheduleSection = lazy(() =>
+  import('./components/ScheduleSection').then((m) => ({ default: m.ScheduleSection }))
+);
+const TrainersSection = lazy(() =>
+  import('./components/TrainersSection').then((m) => ({ default: m.TrainersSection }))
+);
+const MemberSuccessSection = lazy(() =>
+  import('./components/MemberSuccessSection').then((m) => ({
+    default: m.MemberSuccessSection,
+  }))
+);
+const MemberMilestonesSection = lazy(() =>
+  import('./components/MemberMilestonesSection').then((m) => ({
+    default: m.MemberMilestonesSection,
+  }))
+);
+const GymVibeSection = lazy(() =>
+  import('./components/GymVibeSection').then((m) => ({ default: m.GymVibeSection }))
+);
+const MacroCalculatorSection = lazy(() =>
+  import('./components/MacroCalculatorSection').then((m) => ({
+    default: m.MacroCalculatorSection,
+  }))
+);
+const PricingSection = lazy(() =>
+  import('./components/PricingSection').then((m) => ({ default: m.PricingSection }))
+);
+const FaqSection = lazy(() =>
+  import('./components/FaqSection').then((m) => ({ default: m.FaqSection }))
+);
+const LocationMapSection = lazy(() =>
+  import('./components/LocationMapSection').then((m) => ({
+    default: m.LocationMapSection,
+  }))
+);
+const Footer = lazy(() =>
+  import('./components/Footer').then((m) => ({ default: m.Footer }))
+);
+const TrialBookingModal = lazy(() =>
+  import('./components/TrialBookingModal').then((m) => ({
+    default: m.TrialBookingModal,
+  }))
+);
+const GymChatWidget = lazy(() =>
+  import('./components/GymChatWidget').then((m) => ({ default: m.GymChatWidget }))
+);
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -81,32 +122,38 @@ export default function App() {
 
         <main className="flex-1">
           <HeroSection onClaimPass={openGeneralTrialModal} />
-          <WhyUsSection />
-          <FacilityHighlightsSection />
-          <ScheduleSection
-            reservedIds={reservedClassIds}
-            onToggleReserve={handleToggleReserve}
-          />
-          <TrainersSection />
-          <MemberSuccessSection />
-          <MemberMilestonesSection />
-          <GymVibeSection />
-          <MacroCalculatorSection onBookConsult={openGeneralTrialModal} />
-          <PricingSection onSelectTier={handleSelectTier} />
-          <FaqSection onBookTrial={openGeneralTrialModal} />
-          <LocationMapSection onBookTrial={openGeneralTrialModal} />
+          <Suspense fallback={null}>
+            <WhyUsSection />
+            <FacilityHighlightsSection />
+            <ScheduleSection
+              reservedIds={reservedClassIds}
+              onToggleReserve={handleToggleReserve}
+            />
+            <TrainersSection />
+            <MemberSuccessSection />
+            <MemberMilestonesSection />
+            <GymVibeSection />
+            <MacroCalculatorSection onBookConsult={openGeneralTrialModal} />
+            <PricingSection onSelectTier={handleSelectTier} />
+            <FaqSection onBookTrial={openGeneralTrialModal} />
+            <LocationMapSection onBookTrial={openGeneralTrialModal} />
+          </Suspense>
         </main>
 
-        <Footer />
+        <Suspense fallback={null}>
+          <Footer />
 
-        <TrialBookingModal
-          isOpen={modalOpen}
-          onClose={() => setModalOpen(false)}
-          selectedTier={selectedTier}
-          billing={selectedBilling}
-        />
+          {modalOpen && (
+            <TrialBookingModal
+              isOpen={modalOpen}
+              onClose={() => setModalOpen(false)}
+              selectedTier={selectedTier}
+              billing={selectedBilling}
+            />
+          )}
 
-        <GymChatWidget />
+          <GymChatWidget />
+        </Suspense>
       </div>
     </MotionConfig>
   );
